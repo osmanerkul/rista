@@ -1,0 +1,79 @@
+/* Rista site. Colours and rules from DESIGN.md: birch ground, slate text,
+   one ink colour (fjord blue) used only for links and the download button. */
+:root {
+  --ground: #EEEBE5;
+  --card: #FFFFFF;
+  --text: #2B2F31;
+  --muted: #6A6E6F;
+  --hair: #DDD8CF;
+  --ink: #3B5B72;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+a { color: var(--ink); text-underline-offset: 3px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+header.top { display: flex; align-items: center; gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--hair); }
+header.top img { width: 32px; height: 32px; border-radius: 7px; }
+header.top .name { font-weight: 600; letter-spacing: -0.01em; }
+header.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+header.top nav a { color: var(--muted); text-decoration: none; }
+header.top nav a:hover, header.top nav a[aria-current] { color: var(--text); }
+
+h1, h2 { font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+h1 { font-size: 44px; margin: 64px 0 14px; max-width: 16em; }
+h2 { font-size: 26px; margin: 0 0 8px; }
+.lede { font-size: 20px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+
+.get { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-bottom: 48px; }
+.btn {
+  display: inline-block; background: var(--ink); color: #fff; text-decoration: none;
+  padding: 12px 20px; border-radius: 6px; font-weight: 600;
+}
+.btn small { display: block; font-weight: 400; opacity: .8; font-size: 13px; }
+.get .note { color: var(--muted); font-size: 15px; }
+
+figure { margin: 0; }
+.shot img {
+  width: 100%; height: auto; display: block; border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(40,36,30,.10), 0 14px 40px rgba(40,36,30,.12);
+}
+.shot figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; }
+
+section { padding: 56px 0; border-top: 1px solid var(--hair); }
+section:first-of-type { border-top: 0; }
+.two { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start; }
+.two p { margin: 0 0 12px; }
+
+table.apps { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.apps th { text-align: left; font-weight: 600; color: var(--muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 0 0 8px; }
+table.apps td { padding: 9px 0; border-top: 1px solid var(--hair); vertical-align: top; }
+table.apps td:first-child { width: 34%; font-weight: 600; }
+table.apps td:last-child { color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; }
+
+ol.steps { padding-left: 1.2em; margin: 0; }
+ol.steps li { margin-bottom: 10px; }
+kbd {
+  font: 13px ui-monospace, "SF Mono", Menlo, monospace; background: var(--card);
+  border: 1px solid var(--hair); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px;
+}
+
+.prose { max-width: 40em; padding: 24px 0 64px; }
+.prose h1 { font-size: 36px; margin-top: 48px; }
+.prose h2 { font-size: 20px; margin-top: 32px; }
+.prose .updated { color: var(--muted); }
+
+footer { border-top: 1px solid var(--hair); padding: 24px 0 40px; color: var(--muted); font-size: 14px; display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
+
+@media (max-width: 760px) {
+  h1 { font-size: 34px; margin-top: 40px; }
+  .two { grid-template-columns: 1fr; gap: 20px; }
+  header.top nav { gap: 14px; }
+}
